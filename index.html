@@ -1,0 +1,202 @@
+# NBA-2026-Play
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 NBA 季後賽 · 八強解析</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;700&family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #00060e; --deep: #000c1a; --navy: #011228;
+            --accent: #FFD700; --white: #FFFFFF; --silver: #7a90b8;
+            --red: #ff2244; --border: rgba(255,215,0,0.15);
+        }
+
+        body {
+            background: var(--ink); color: var(--white);
+            font-family: 'Noto Sans TC', sans-serif; margin: 0; overflow-x: hidden;
+        }
+
+        .page-wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; background: radial-gradient(circle at center, var(--blue2), var(--ink));
+        }
+        .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(60px, 10vw, 120px); margin: 0; line-height: 0.9; }
+        .hero h1 span { display: block; color: var(--accent); }
+
+        /* --- Navigation --- */
+        nav {
+            sticky: top; top: 0; background: rgba(0,6,14,0.95);
+            border-bottom: 1px solid var(--border); padding: 10px 0; z-index: 100;
+            display: flex; justify-content: center; backdrop-filter: blur(10px);
+        }
+        nav button {
+            background: none; border: none; color: var(--silver); padding: 10px 20px;
+            font-family: 'Barlow Condensed', sans-serif; font-size: 16px; cursor: pointer; transition: 0.3s;
+        }
+        nav button:hover, nav button.active { color: var(--accent); }
+
+        /* --- Matchup Cards --- */
+        .matchup-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 20px; margin: 40px 0;
+        }
+        .card {
+            background: var(--navy); border: 1px solid var(--border); border-radius: 8px;
+            padding: 20px; cursor: pointer; transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .card-header { font-size: 12px; color: var(--accent); letter-spacing: 2px; margin-bottom: 15px; }
+        .duel { display: flex; align-items: center; justify-content: space-between; text-align: center; }
+        .team h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; margin: 5px 0; }
+        .vs { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--accent); opacity: 0.5; }
+
+        /* --- Analysis Blocks --- */
+        .analysis { border-left: 4px solid var(--accent); background: rgba(255,215,0,0.05); padding: 20px; margin: 20px 0; }
+        .analysis h4 { margin-top: 0; color: var(--accent); font-family: 'Barlow Condensed', sans-serif; }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none;
+            align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+        }
+        .modal {
+            background: var(--deep); border: 1px solid var(--accent); width: 100%; max-width: 800px;
+            max-height: 90vh; overflow-y: auto; border-radius: 12px; position: relative; padding: 40px;
+        }
+        .close-btn { position: absolute; top: 20px; right: 20px; color: white; font-size: 30px; cursor: pointer; }
+
+        /* --- Progress Bar --- */
+        .prob-bar { height: 8px; background: #222; border-radius: 4px; margin: 15px 0; overflow: hidden; }
+        .prob-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--red)); width: 0; transition: 1s ease-out; }
+
+        @media (max-width: 600px) { .matchup-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="page-wrap">
+        <div style="font-size: 14px; letter-spacing: 5px; color: var(--silver); margin-bottom: 10px;">NBA PLAYOFFS</div>
+        <h1>2026 <span>ELITE EIGHT</span></h1>
+        <p style="color: var(--silver); max-width: 600px; margin: 20px auto;">從衛冕軍雷霆到 Wembanyama 的崛起，深入解析本屆季後賽第二輪的強權對決。</p>
+    </div>
+</section>
+
+<nav id="mainNav">
+    <button class="active" onclick="showSec('east')">東區對決</button>
+    <button onclick="showSec('west')">西區對決</button>
+    <button onclick="showSec('stars')">球星分析</button>
+</nav>
+
+<main class="page-wrap">
+    <!-- 東區 -->
+    <div id="east" class="section">
+        <div class="matchup-grid">
+            <div class="card" onclick="openModal('nyk-phi')">
+                <div class="card-header">EASTERN SEMIFINALS #1</div>
+                <div class="duel">
+                    <div class="team"><span>#3</span><h3>KNICKS</h3></div>
+                    <div class="vs">VS</div>
+                    <div class="team"><span>#7</span><h3>76ERS</h3></div>
+                </div>
+                <div class="prob-bar"><div class="prob-fill" style="width: 62%;"></div></div>
+                <div style="font-size: 12px; text-align: right;">NYK 預測勝率 62%</div>
+            </div>
+            <div class="card" onclick="openModal('det-cle')">
+                <div class="card-header">EASTERN SEMIFINALS #2</div>
+                <div class="duel">
+                    <div class="team"><span>#1</span><h3>PISTONS</h3></div>
+                    <div class="vs">VS</div>
+                    <div class="team"><span>#4</span><h3>CAVALIERS</h3></div>
+                </div>
+                <div class="prob-bar"><div class="prob-fill" style="width: 52%;"></div></div>
+                <div style="font-size: 12px; text-align: right;">DET 預測勝率 52%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 西區 -->
+    <div id="west" class="section" style="display:none;">
+        <div class="matchup-grid">
+            <div class="card" onclick="openModal('okc-lal')">
+                <div class="card-header">WESTERN SEMIFINALS #1</div>
+                <div class="duel">
+                    <div class="team"><span>#1</span><h3>THUNDER</h3></div>
+                    <div class="vs">VS</div>
+                    <div class="team"><span>#4</span><h3>LAKERS</h3></div>
+                </div>
+                <div class="prob-bar"><div class="prob-fill" style="width: 76%;"></div></div>
+                <div style="font-size: 12px; text-align: right;">OKC 預測勝率 76%</div>
+            </div>
+            <div class="card" onclick="openModal('sas-min')">
+                <div class="card-header">WESTERN SEMIFINALS #2</div>
+                <div class="duel">
+                    <div class="team"><span>#2</span><h3>SPURS</h3></div>
+                    <div class="vs">VS</div>
+                    <div class="team"><span>#6</span><h3>WOLVES</h3></div>
+                </div>
+                <div class="prob-bar"><div class="prob-fill" style="width: 58%;"></div></div>
+                <div style="font-size: 12px; text-align: right;">SAS 預測勝率 58%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 球星分析 -->
+    <div id="stars" class="section" style="display:none;">
+        <div class="analysis">
+            <h4>⚡ Shai Gilgeous-Alexander (OKC)</h4>
+            <p>連莊 MVP 大熱門，首輪場均 33.8 分，展現恐怖的進攻效率與心理素質。</p>
+        </div>
+        <div class="analysis">
+            <h4>🌌 Victor Wembanyama (SAS)</h4>
+            <p>NBA 史上首位全票 DPOY，22 歲的他正以統治級防守改變季後賽格局。</p>
+        </div>
+        <div class="analysis">
+            <h4>👑 LeBron James (LAL)</h4>
+            <p>41 歲老將，第 19 次季後賽。歷史性的父子同台（與 Bronny）成為本屆最大佳話。</p>
+        </div>
+    </div>
+</main>
+
+<!-- Modal 範例 -->
+<div id="modal-okc-lal" class="modal-overlay" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 style="font-family: 'Bebas Neue'; font-size: 48px; color: var(--accent);">雷霆 VS 湖人：世代對決</h2>
+        <p><strong>系列賽關鍵：</strong> 湖人 Luka Dončić 因傷缺陣，41 歲的 LeBron 必須單扛雷霆防守效率第一的體系。SGA 的無解單打將考驗湖人的側翼防守。</p>
+        <div class="analysis">
+            <h4>歷史數據</h4>
+            <p>雷霆首輪 4-0 橫掃太陽，目前士氣正值巔峰。這可能是 LeBron 最後一次衝擊冠軍的機會。</p>
+        </div>
+    </div>
+</div>
+
+<footer style="text-align: center; padding: 40px 0; color: var(--silver); font-size: 12px; border-top: 1px solid var(--border);">
+    © 2026 NBA Playoffs Analysis · 數據截止至 2026/05/05
+</footer>
+
+<script>
+    function showSec(id) {
+        document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+
+    function openModal(id) {
+        // 這裡可以根據 ID 載入不同內容，目前僅示意
+        document.getElementById('modal-okc-lal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('modal-okc-lal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
